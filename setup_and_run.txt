@@ -1,0 +1,51 @@
+@echo off
+title ScrapeStream Pro Launcher
+color 0A
+
+echo ========================================================
+echo       ScrapeStream Pro - Auto Setup & Launcher
+echo ========================================================
+echo.
+
+:: 1. Check if Node.js is installed
+echo [*] Checking for Node.js...
+node -v >nul 2>&1
+if %errorlevel% neq 0 (
+    color 0C
+    echo [!] Error: Node.js is not installed or not in your PATH.
+    echo     Please download and install it from https://nodejs.org/
+    echo.
+    pause
+    exit /b
+)
+echo [OK] Node.js found.
+echo.
+
+:: 2. Install Dependencies
+if not exist "node_modules" (
+    echo [*] node_modules not found. Installing dependencies (this may take a minute)...
+    call npm install
+    if %errorlevel% neq 0 (
+        color 0C
+        echo [!] Error: Failed to install dependencies. Check your internet connection.
+        pause
+        exit /b
+    )
+    echo [OK] Dependencies installed.
+) else (
+    echo [*] Dependencies already installed. Skipping...
+)
+echo.
+
+:: 3. Start the Application
+echo [*] Starting ScrapeStream Pro...
+echo.
+echo    The application will launch in your default browser shortly.
+echo    Keep this window open to keep the server running.
+echo.
+echo ========================================================
+
+:: 'call' ensures the batch file doesn't close immediately if npm transfers control
+call npm run dev
+
+pause
